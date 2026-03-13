@@ -180,86 +180,12 @@ This ensures the API remains fast and scalable.
 
 ------------------------------------------------------------------------
 
-# Folder Structure
-
-survey-platform/ │ ├── src │ ├── auth │ ├── surveys │ ├── responses │
-├── analytics │ ├── queues │ ├── prisma │ └── common │ ├── workers │ └──
-response-processor │ ├── docker │ └── docker-compose.yml │ └── prisma
-└── schema.prisma
-
-------------------------------------------------------------------------
-
 # Architecture
 
 Client (Admin / User) \| v NestJS API \|
 -------------------------------- \| Auth \| Survey \| Response \|
 -------------------------------- \| PostgreSQL \| Redis Queue \| Worker
 \| Analytics
-
-------------------------------------------------------------------------
-
-# Design Patterns
-
-## Modular Architecture
-
-Split features into independent modules.
-
-auth\
-survey\
-response\
-analytics
-
-## Repository Pattern
-
-Controller → Service → Repository → Database
-
-## Service Layer Pattern
-
-Controllers handle HTTP requests while services contain business logic.
-
-## DTO Pattern
-
-Use DTOs for request validation.
-
-Examples: CreateSurveyDto\
-SubmitResponseDto\
-LoginDto
-
-## Event / Queue Driven Processing
-
-Heavy tasks like analytics updates run asynchronously using Redis
-queues.
-
-------------------------------------------------------------------------
-
-# Development Steps
-
-1.  Initialize NestJS project
-2.  Setup Docker (Postgres + Redis)
-3.  Configure Prisma ORM
-4.  Implement Auth module
-5.  Implement Survey module
-6.  Implement Response submission
-7.  Setup Redis queue with BullMQ
-8.  Build worker to process responses
-9.  Implement analytics endpoints
-10. Add Swagger API documentation
-
-------------------------------------------------------------------------
-
-# What This Project Demonstrates
-
--   Production backend architecture
--   NestJS modular design
--   Queue-based async processing
--   Data aggregation for analytics
--   Docker-based local infrastructure
-
-------------------------------------------------------------------------
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
 ------------------------------------------------------------------------
 
